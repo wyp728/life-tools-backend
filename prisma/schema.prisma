@@ -1,0 +1,31 @@
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Word {
+  id        Int    @id @default(autoincrement())
+  english   String
+  chinese   String
+  audioUrl  String
+}
+
+model Ledger {
+  id        Int      @id @default(autoincrement())
+  amount    Float
+  type      String   // INCOME or EXPENSE
+  category  String
+  date      DateTime @default(now())
+  remark    String?
+}
+
+model Note {
+  id        Int      @id @default(autoincrement())
+  title     String
+  content   String
+  updatedAt DateTime @updatedAt
+}
